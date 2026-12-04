@@ -234,7 +234,7 @@ export default function HeroSection() {
 
         {/* Hero Subtitle */}
         <p className="mt-8 sm:mt-10 text-base sm:text-lg md:text-xl text-slate-400 font-normal max-w-2xl mx-auto leading-relaxed px-4 tracking-wide font-sans">
-          Next-generation intelligence for institutions. Making knowledge universally accessible and administrative services structurally smarter.
+          Next generation intelligence for institutions. Making knowledge universally accessible and administrative services structurally smarter.
         </p>
 
         {/* Call to Action Buttons */}
