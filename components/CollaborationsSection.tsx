@@ -2,8 +2,16 @@
 
 import React from "react";
 
+type Partner = {
+  src: string;
+  alt: string;
+  priority: boolean;
+  needsWhiteBg?: boolean;
+  boost?: boolean;
+};
+
 // Priority first: Hornbill, Nagaland Govt, Nagaland Tourism — then TXG, NIS
-const PARTNERS = [
+const PARTNERS: Partner[] = [
   {
     src: "/Hornbill Logo.png",
     alt: "Hornbill Festival",
@@ -33,7 +41,7 @@ const PARTNERS = [
     // Dark artwork needs a bit more size + padding to read on black
     boost: true,
   },
-] as const;
+];
 
 export default function CollaborationsSection() {
   return (
@@ -57,23 +65,13 @@ export default function CollaborationsSection() {
           {PARTNERS.map((partner) => {
             const sizeClass = partner.priority
               ? "h-16 sm:h-20 md:h-24"
-              : "boost" in partner && partner.boost
+              : partner.boost
                 ? "h-14 sm:h-16 md:h-20"
                 : "h-12 sm:h-14 md:h-16";
 
-            const maxWClass =
-              "boost" in partner && partner.boost
-                ? "max-w-[170px] sm:max-w-[210px]"
-                : "max-w-[140px] sm:max-w-[180px]";
-
-            const img = (
-              <img
-                src={encodeURI(partner.src)}
-                alt={partner.alt}
-                className={`${sizeClass} w-auto ${maxWClass} object-contain`}
-                loading="lazy"
-              />
-            );
+            const maxWClass = partner.boost
+              ? "max-w-[170px] sm:max-w-[210px]"
+              : "max-w-[140px] sm:max-w-[180px]";
 
             return (
               <div
@@ -81,7 +79,7 @@ export default function CollaborationsSection() {
                 className={`
                   flex items-center justify-center
                   ${partner.needsWhiteBg
-                    ? "boost" in partner && partner.boost
+                    ? partner.boost
                       ? "bg-white rounded-2xl p-4 sm:p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.35)]"
                       : "bg-white rounded-2xl p-3 sm:p-4"
                     : "bg-white/5 border border-white/10 rounded-2xl px-4 py-3 sm:px-5 sm:py-4"
@@ -89,7 +87,12 @@ export default function CollaborationsSection() {
                 `}
                 title={partner.alt}
               >
-                {img}
+                <img
+                  src={encodeURI(partner.src)}
+                  alt={partner.alt}
+                  className={`${sizeClass} w-auto ${maxWClass} object-contain`}
+                  loading="lazy"
+                />
               </div>
             );
           })}
